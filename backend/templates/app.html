@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenSense &mdash; Digital Wellbeing &amp; Telemetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="logo-row side-logo">
+      <img src="{{ url_for('static', filename='img/sync_dashboard.jpg') }}" alt="ScreenSense Logo" class="logo-mark-img">
+      <span class="logo-text">ScreenSense</span>
+    </div>
+    <nav id="nav" class="nav"></nav>
+    <div class="user-chip">
+      <span class="avatar" id="userAvatar">U</span>
+      <span class="uc-meta">
+        <b id="userName">User</b>
+        <small id="userRole">Role</small>
+      </span>
+      <button class="icon-btn" id="logoutBtn" title="Sign Out">⎋</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub" class="sub"></p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary btn-sm" id="logSessionBtn">＋ Log Session</button>
+        <div class="bell-wrap">
+          <button class="icon-btn bell" id="bellBtn">🔔<span id="bellCount" class="badge hidden">0</span></button>
+          <div class="notif-panel hidden" id="notifPanel">
+            <div class="np-head">
+              <b>Notifications &amp; Alerts</b>
+              <button class="link" id="markAll">Mark all read</button>
+            </div>
+            <div id="notifList" class="np-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="page" class="page"></div>
+  </main>
+</div>
+
+<div id="spinner" class="spinner-overlay hidden"><div class="spinner"></div></div>
+<div id="toasts" class="toasts"></div>
+
+<div id="modalRoot" class="modal-root hidden">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script>
+  window.SS_USER = {{ user | tojson }};
+  window.SS_START = {{ start_page | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    SS.boot();
+  });
+</script>
+</body>
+</html>

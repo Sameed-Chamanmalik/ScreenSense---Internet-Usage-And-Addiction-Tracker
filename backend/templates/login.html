@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenSense &mdash; Digital Wellbeing &amp; Telemetry Platform</title>
+<meta name="description" content="ScreenSense: Internet usage telemetry, centroid-time sleep analysis, and parental supervision platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.pwd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.pwd-wrap input {
+  padding-right: 42px;
+}
+.pwd-toggle {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.15s ease;
+  user-select: none;
+}
+.pwd-toggle:hover {
+  color: var(--text-main, #f8fafc);
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--cyan, #38bdf8);
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  font-family: inherit;
+}
+.btn-link:hover {
+  color: #fff;
+}
+.form-ok {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-md, 8px);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body class="auth-body">
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+  <div class="auth-wrap">
+    <section class="auth-hero">
+      <div class="logo-row">
+        <img src="{{ url_for('static', filename='img/sync_dashboard.jpg') }}" alt="ScreenSense Logo" class="logo-mark-img">
+        <span class="logo-text">ScreenSense</span>
+      </div>
+      <h1>Understand your screen habits.<br>Protect restorative sleep.</h1>
+      <p class="auth-sub">A scientific telemetry &amp; digital wellbeing platform featuring parental supervision, centroid-time sleep analysis, and live multi-device extension data collection.</p>
+      <ul class="auth-feats">
+        <li><b>14</b> Live Analytics &amp; Control modules</li>
+        <li><b>Centroid-Time</b> sleep impact model with automatic latency scoring</li>
+        <li><b>Real-time Telemetry</b> Chrome extension collector &amp; token pairing</li>
+        <li><b>Parental Supervision</b> per-app daily allowances and Twilio SMS limit alerts</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs" id="authTabs">
+        <button class="tab active" data-tab="login">Sign In</button>
+        <button class="tab" data-tab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="pane">
+        <label>Email Address
+          <input type="email" name="email" required placeholder="parent@example.com" autofocus>
+        </label>
+        <label>Password
+          <div class="pwd-wrap">
+            <input type="password" name="password" id="loginPassword" required placeholder="••••••••">
+            <button type="button" class="pwd-toggle" data-target="loginPassword" title="Show or hide password" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </label>
+        <div style="display:flex; justify-content:flex-end; margin-top:-6px;">
+          <button type="button" id="forgotBtn" class="btn-link">Forgot Password?</button>
+        </div>
+        <div id="loginErr" class="form-err"></div>
+        <button class="btn btn-primary btn-block" type="submit">Sign In to Dashboard</button>
+      </form>
+
+      <form id="registerForm" class="pane hidden">
+        <label>Full Name
+          <input name="name" required placeholder="e.g. John Doe">
+        </label>
+        <label>Email Address
+          <input type="email" name="email" required placeholder="john@example.com">
+        </label>
+        <label>Password
+          <div class="pwd-wrap">
+            <input type="password" name="password" id="regPassword" required minlength="6" placeholder="At least 6 characters">
+            <button type="button" class="pwd-toggle" data-target="regPassword" title="Show or hide password" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </label>
+        <label>Confirm Password
+          <div class="pwd-wrap">
+            <input type="password" name="confirm_password" id="regConfirmPassword" required minlength="6" placeholder="Re-enter password">
+            <button type="button" class="pwd-toggle" data-target="regConfirmPassword" title="Show or hide password" aria-label="Toggle confirm password visibility">👁</button>
+          </div>
+        </label>
+        <div class="grid2">
+          <label>Account Role
+            <select name="role">
+              <option value="parent">Parent</option>
+              <option value="child">Child / Teen</option>
+            </select>
+          </label>
+          <label>Daily Goal (Hours)
+            <input type="number" name="daily_goal" value="4.0" step="0.5" min="1" max="16">
+          </label>
+        </div>
+        <label>Phone (Optional, for SMS alerts)
+          <input type="tel" name="phone" placeholder="+1234567890">
+        </label>
+        <div id="regErr" class="form-err"></div>
+        <button class="btn btn-primary btn-block" type="submit">Create Free Account</button>
+      </form>
+
+      <form id="forgotForm" class="pane hidden">
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Enter your registered email address and we'll send you instructions to reset your password.
+        </div>
+        <label>Email Address
+          <input type="email" name="email" id="forgotEmail" required placeholder="name@example.com">
+        </label>
+        <div id="forgotErr" class="form-err"></div>
+        <div id="forgotOk" class="form-ok hidden"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="forgotSubmit">Send Reset Instructions</button>
+        <div style="text-align:center;margin-top:4px;">
+          <button type="button" id="backToLoginFromForgot" class="btn-link">← Back to Sign In</button>
+        </div>
+      </form>
+
+      <form id="resetForm" class="pane hidden">
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Choose a new password for your account.
+        </div>
+        <input type="hidden" name="token" id="resetToken">
+        <label>New Password
+          <div class="pwd-wrap">
+            <input type="password" name="new_password" id="resetPassword" required minlength="6" placeholder="At least 6 characters">
+            <button type="button" class="pwd-toggle" data-target="resetPassword" title="Show or hide password" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </label>
+        <label>Confirm New Password
+          <div class="pwd-wrap">
+            <input type="password" name="confirm_password" id="resetConfirmPassword" required minlength="6" placeholder="Re-enter new password">
+            <button type="button" class="pwd-toggle" data-target="resetConfirmPassword" title="Show or hide password" aria-label="Toggle confirm password visibility">👁</button>
+          </div>
+        </label>
+        <div id="resetErr" class="form-err"></div>
+        <div id="resetOk" class="form-ok hidden"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="resetSubmit">Reset Password</button>
+        <div style="text-align:center;margin-top:4px;">
+          <button type="button" id="backToLoginFromReset" class="btn-link">← Back to Sign In</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+<script>
+const q = (s) => document.querySelector(s);
+
+// Password visibility toggles
+document.querySelectorAll('.pwd-toggle').forEach(btn => {
+  btn.onclick = () => {
+    const targetId = btn.dataset.target;
+    const input = document.getElementById(targetId);
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  };
+});
+
+function showPane(paneName) {
+  q('#loginForm').classList.toggle('hidden', paneName !== 'login');
+  q('#registerForm').classList.toggle('hidden', paneName !== 'register');
+  q('#forgotForm').classList.toggle('hidden', paneName !== 'forgot');
+  q('#resetForm').classList.toggle('hidden', paneName !== 'reset');
+
+  if (paneName === 'login' || paneName === 'register') {
+    q('#authTabs').style.display = 'flex';
+    document.querySelectorAll('.tab').forEach(x => {
+      x.classList.toggle('active', x.dataset.tab === paneName);
+    });
+  } else {
+    q('#authTabs').style.display = 'none';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  showPane(t.dataset.tab);
+});
+
+q('#forgotBtn').onclick = () => {
+  q('#forgotErr').textContent = '';
+  q('#forgotOk').textContent = '';
+  q('#forgotOk').classList.add('hidden');
+  showPane('forgot');
+};
+
+q('#backToLoginFromForgot').onclick = () => {
+  showPane('login');
+};
+
+q('#backToLoginFromReset').onclick = () => {
+  showPane('login');
+};
+
+// Check for reset_token in URL query params
+const urlParams = new URLSearchParams(window.location.search);
+const resetTokenParam = urlParams.get('reset_token');
+if (resetTokenParam) {
+  q('#resetToken').value = resetTokenParam;
+  showPane('reset');
+}
+
+async function post(url, body, errEl) {
+  errEl.textContent = '';
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      errEl.textContent = j.error || 'Authentication failed';
+      return null;
+    }
+    return j;
+  } catch (err) {
+    errEl.textContent = 'Server connection error. Please try again.';
+    return null;
+  }
+}
+
+q('#loginForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const res = await post('/api/auth/login', { email: f.get('email'), password: f.get('password') }, q('#loginErr'));
+  if (res) {
+    window.location = '/app/dashboard';
+  }
+};
+
+q('#registerForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const data = Object.fromEntries(f.entries());
+  if (data.password !== data.confirm_password) {
+    q('#regErr').textContent = 'Passwords do not match';
+    return;
+  }
+  const res = await post('/api/auth/register', data, q('#regErr'));
+  if (res) {
+    window.location = '/app/dashboard';
+  }
+};
+
+q('#forgotForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const email = q('#forgotEmail').value;
+  q('#forgotErr').textContent = '';
+  q('#forgotOk').classList.add('hidden');
+  q('#forgotSubmit').disabled = true;
+
+  const res = await post('/api/auth/forgot-password', { email }, q('#forgotErr'));
+  q('#forgotSubmit').disabled = false;
+  if (res && res.message) {
+    q('#forgotOk').textContent = res.message;
+    q('#forgotOk').classList.remove('hidden');
+  }
+};
+
+q('#resetForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const token = q('#resetToken').value;
+  const new_password = q('#resetPassword').value;
+  const confirm_password = q('#resetConfirmPassword').value;
+
+  if (new_password !== confirm_password) {
+    q('#resetErr').textContent = 'Passwords do not match';
+    return;
+  }
+
+  q('#resetErr').textContent = '';
+  q('#resetOk').classList.add('hidden');
+  q('#resetSubmit').disabled = true;
+
+  const res = await post('/api/auth/reset-password', { token, new_password, confirm_password }, q('#resetErr'));
+  q('#resetSubmit').disabled = false;
+  if (res && res.message) {
+    q('#resetOk').textContent = res.message;
+    q('#resetOk').classList.remove('hidden');
+    setTimeout(() => {
+      showPane('login');
+    }, 2500);
+  }
+};
+</script>
+</body>
+</html>

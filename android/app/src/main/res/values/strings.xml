@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ScreenSense</string>
+    <string name="accessibility_service_description">Enforces daily app time limits and parental locks by preventing access to restricted apps.</string>
+</resources>

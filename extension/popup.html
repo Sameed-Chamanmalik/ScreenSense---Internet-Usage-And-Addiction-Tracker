@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    width: 320px;
+    padding: 16px;
+    background: #0f172a;
+    color: #f8fafc;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(99,102,241,0.4);
+  }
+  h1 { font-size: 15px; font-weight: 700; color: #fff; }
+  .status-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .status-row { display: flex; justify-content: space-between; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.on { background: #10b981; box-shadow: 0 0 8px #10b981; }
+  .dot.off { background: #ef4444; }
+  .dot.warn { background: #f59e0b; }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 5px;
+  }
+  input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    background: #070b14;
+    color: #fff;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    font-family: inherit;
+  }
+  input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99,102,241,0.3);
+  }
+  .btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: block;
+  }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #e2e8f0;
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 8px;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  .msg {
+    font-size: 11.5px;
+    margin-top: 10px;
+    min-height: 16px;
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .msg.ok { color: #34d399; }
+  .msg.err { color: #f87171; }
+  .msg.warn { color: #fbbf24; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">SS</div>
+    <div>
+      <h1>ScreenSense Collector</h1>
+      <p style="font-size:11px;color:#94a3b8">Active Telemetry Stream</p>
+    </div>
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <span style="color:#94a3b8">Status:</span>
+      <span id="connStatus"><span class="dot off"></span> Disconnected</span>
+    </div>
+    <div class="status-row" style="margin-top:6px">
+      <span style="color:#94a3b8">Active Tab:</span>
+      <b id="activeDomain" style="color:#38bdf8;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</b>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.04);border:1px dashed rgba(56,189,248,0.3);border-radius:10px;padding:12px;margin-bottom:14px">
+    <label style="color:#38bdf8;margin-bottom:6px">🔗 Quick Pair via 6-Digit Code</label>
+    <div style="display:flex;gap:6px">
+      <input id="pairCode" placeholder="123456" maxlength="6" style="margin-bottom:0;letter-spacing:0.25em;font-weight:700;text-align:center;font-size:15px">
+      <button id="btnConfirmPair" class="btn" style="width:auto;white-space:nowrap;padding:9px 16px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#0f172a;font-weight:700">Pair</button>
+    </div>
+  </div>
+
+  <label>Server Endpoint</label>
+  <input id="server" placeholder="http://127.0.0.1:5000">
+
+  <label>Device Pairing Token</label>
+  <input id="token" placeholder="e.g. SS-DEV-XXXXXX">
+
+  <button id="save" class="btn">Save &amp; Connect Telemetry</button>
+  <button id="testPing" class="btn btn-ghost">🚀 Send Test Telemetry Ping</button>
+  <div id="msg" class="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

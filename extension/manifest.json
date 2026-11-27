@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenSense Collector",
+  "version": "2.0",
+  "description": "Streams real-time browsing duration and domain telemetry to your ScreenSense dashboard.",
+  "permissions": ["tabs", "storage", "alarms", "idle"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" }
+}

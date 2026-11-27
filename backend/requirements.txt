@@ -1,0 +1,18 @@
+# ScreenSense backend dependencies
+# Install: pip install -r requirements.txt
+
+# Core framework (includes Werkzeug with password hashing)
+flask>=3.0.0
+
+# Production WSGI server
+gunicorn>=21.0.0
+
+# Optional: SMS alerts
+# twilio>=8.0.0
+
+# Optional: load .env file in development
+# python-dotenv>=1.0.0
+
+# Production PostgreSQL driver (used when DATABASE_URL is set)
+psycopg[binary]>=3.1.0
+
