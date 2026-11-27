@@ -66,15 +66,7 @@ For production WSGI: `gunicorn -w 2 -b 0.0.0.0:$PORT wsgi:app` (see `backend/.en
 
 ---
 
-## Deploying Backend on Render
 
-1. Connect the GitHub repository on Render as a **Web Service**.
-2. Set **Root Directory** to `backend`.
-3. **Build Command:** `pip install -r requirements.txt`
-4. **Start Command:** `gunicorn -w 2 -b 0.0.0.0:$PORT wsgi:app`
-5. Configure environment variables (`SCREENSENSE_ENV=production`, `SCREENSENSE_SECRET`, `DATABASE_URL`, `SESSION_COOKIE_SECURE=true`).
-
----
 
 ## Developer
 
